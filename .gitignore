@@ -1,8 +1,8 @@
 # Large files rebuilt by code
-data/
-models/
-outputs/
-lightning_logs/
+/data/
+/models/
+/outputs/
+/lightning_logs/
 *.pth
 *.ckpt
 

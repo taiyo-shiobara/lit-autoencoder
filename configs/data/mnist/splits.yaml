@@ -1,0 +1,4 @@
+num_samples: 60000
+val_fraction: 0.1
+seed: 0
+splits_path: data/splits/mnist_val0.1_seed0.npz

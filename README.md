@@ -89,7 +89,7 @@ uv run python scripts/training/train_autoencoder.py fit \
 
 ```bash
 uv run python scripts/evaluation/embed_images.py \
-  --checkpoint_path outputs/explore/EXP-20261215-01/mlp_autoencoder/run_001/checkpoints/<file>.ckpt
+  outputs/explore/EXP-20261215-01/mlp_autoencoder/run_001/checkpoints/<file>.ckpt
 ```
 
 ## テストと静的検査

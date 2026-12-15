@@ -1,0 +1,15 @@
+# Large files rebuilt by code
+data/
+models/
+outputs/
+lightning_logs/
+*.pth
+*.ckpt
+
+# Environment and tool caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env

@@ -1,0 +1,8 @@
+{
+  "name": "lit-autoencoder",
+  "build": { "dockerfile": "Dockerfile" },
+  "postCreateCommand": "uv sync",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "charliermarsh.ruff"] }
+  }
+}

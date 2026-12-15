@@ -1,0 +1,49 @@
+# Tutorial model (784-64-3 MLP autoencoder, Adam lr 1e-3) trained with a validation set,
+# early stopping and a test evaluation.
+seed_everything: 0
+trainer:
+  max_epochs: 20
+  deterministic: true
+  logger:
+    class_path: lightning.pytorch.loggers.CSVLogger
+    init_args:
+      save_dir: outputs/explore/EXP-20261215-01
+      name: mlp_autoencoder
+  callbacks:
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args:
+        monitor: val_loss
+        mode: min
+        save_top_k: 1
+    - class_path: lightning.pytorch.callbacks.EarlyStopping
+      init_args:
+        monitor: val_loss
+        mode: min
+        patience: 3
+    - class_path: lit_autoencoder.training.callbacks.RunManifestWriter
+model:
+  class_path: lit_autoencoder.models.autoencoder.LitAutoEncoder
+  init_args:
+    encoder:
+      class_path: lit_autoencoder.models.networks.MLPEncoder
+      init_args:
+        input_dim: 784
+        hidden_dim: 64
+        latent_dim: 3
+    decoder:
+      class_path: lit_autoencoder.models.networks.MLPDecoder
+      init_args:
+        latent_dim: 3
+        hidden_dim: 64
+        output_dim: 784
+    optimizer:
+      class_path: torch.optim.Adam
+      init_args:
+        lr: 1.0e-3
+data:
+  class_path: lit_autoencoder.data.mnist.MNISTDataModule
+  init_args:
+    raw_dir: data/raw
+    splits_path: data/splits/mnist_val0.1_seed0.npz
+    batch_size: 64
+    num_workers: 4

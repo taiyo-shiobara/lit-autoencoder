@@ -1,0 +1,13 @@
+# Difference from default.yaml: a 16-dimensional latent space.
+trainer:
+  logger:
+    init_args:
+      name: mlp_autoencoder_latent16
+model:
+  init_args:
+    encoder:
+      init_args:
+        latent_dim: 16
+    decoder:
+      init_args:
+        latent_dim: 16
